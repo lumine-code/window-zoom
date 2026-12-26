@@ -70,7 +70,7 @@ describe("window-zoom tile", () => {
 
     assert.equal(unsubscribe.mock.callCount(), 1);
     assert.equal(tile.element.outerHTML, before);
-    assert.ok(lumine.tooltips.findTooltips(tile.element).length === 0);
+    assert.equal(lumine.tooltips.findTooltips(tile.element).length, 0);
     const dispatch = t.mock.method(lumine.commands, "dispatch", () => {});
     tile.element.click();
     tile.element.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true }));
@@ -177,13 +177,10 @@ describe("window-zoom tile", () => {
       assert.equal(event.defaultPrevented, true);
     }
     assert.equal(dispatch.mock.callCount(), 2);
-    assert.deepEqual(
-      dispatch.mock.calls.map((call) => call.arguments),
-      [
-        [tile.element, "window:reset-zoom"],
-        [tile.element, "window:reset-zoom"],
-      ],
-    );
+    assert.deepEqual(globalThis.callArgs(dispatch), [
+      [tile.element, "window:reset-zoom"],
+      [tile.element, "window:reset-zoom"],
+    ]);
   });
 
   it("leaves the existing focus intact when pressed", async () => {

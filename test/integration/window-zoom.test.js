@@ -57,7 +57,7 @@ describe("window-zoom package", () => {
 
     assert.equal(tile.hidden, false);
     assert.equal(tile.getAttribute("role"), "button");
-    assert.ok(tile.tabIndex === 0);
+    assert.equal(tile.tabIndex, 0);
     const [tooltip] = lumine.tooltips.findTooltips(tile);
     assert.ok(tooltip.getTitle().includes("105%"));
     assert.ok(tooltip.getTitle().includes("default 100%"));
@@ -275,7 +275,7 @@ describe("window-zoom package", () => {
     await lumine.packages.deactivatePackage("status-bar");
     for (const tile of retired) {
       assert.equal(tile.isConnected, false);
-      assert.ok(lumine.tooltips.findTooltips(tile).length === 0);
+      assert.equal(lumine.tooltips.findTooltips(tile).length, 0);
     }
     const dispatch = t.mock.method(lumine.commands, "dispatch");
     retired[0].click();
@@ -319,7 +319,7 @@ describe("window-zoom package", () => {
 
     await lumine.packages.unloadPackage("window-zoom", { serialize: false });
     assert.equal(tileFor(main), null);
-    assert.ok(lumine.tooltips.findTooltips(retired).length === 0);
+    assert.equal(lumine.tooltips.findTooltips(retired).length, 0);
     const dispatch = t.mock.method(lumine.commands, "dispatch");
     retired.click();
     assert.equal(dispatch.mock.callCount(), 0);
