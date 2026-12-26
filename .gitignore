@@ -8,7 +8,7 @@ Thumbs.db
 .idea/
 .vscode/
 *.sublime-workspace
-!spec/fixtures/**
+!test/fixtures/**
 
 # Local credentials and profiles
 .env

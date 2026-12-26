@@ -6,7 +6,7 @@ const prettier = require("eslint-config-prettier");
 const runtimeModules = ["lumine"];
 
 module.exports = [
-  { ignores: ["spec/fixtures/**", "demo/**"] },
+  { ignores: ["test/fixtures/**", "demo/**"] },
   js.configs.recommended,
   n.configs["flat/recommended-script"],
   {
@@ -35,11 +35,9 @@ module.exports = [
     },
   },
   {
-    files: ["spec/**", "**/*-spec.js"],
+    files: ["test/**"],
     languageOptions: {
       globals: {
-        ...globals.jasmine,
-        advanceClock: "readonly",
         conditionPromise: "readonly",
         emitterEventPromise: "readonly",
         flushMicrotasks: "readonly",
